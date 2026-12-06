@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PitNotes
 
-## Getting Started
+A small motorcycle track-day session logger. Built as a companion prototype
+for [MotoTrackIQ](https://mototrackiq.com) — log tire pressures, suspension
+setup, weather, and lap times for every track day, grouped by track.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router, TypeScript, Turbopack)
+- Prisma + SQLite (local dev convention shared with other prototypes)
+- Tailwind CSS (default Next.js scaffold styling)
+
+## Data model
+
+`Session`: `id, track, date, bikeName, weather, tempC?, tirePressureFrontPsi,
+tirePressureRearPsi, suspensionNotes?, bestLapTime?, fuelMix?, generalNotes?,
+createdAt`
+
+## Pages
+
+- `/` — sessions grouped by track, newest first, quick-view cards (date, bike,
+  best lap)
+- `/sessions/new` — add a session
+- `/sessions/[id]` — session detail, with edit (`?edit=1`) and delete
+
+## Run it locally
 
 ```bash
+npm install
+npx prisma migrate deploy
+npm run seed      # optional: populate 5 sample sessions across 3 tracks
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The SQLite file (`prisma/dev.db`) is gitignored; migrations under
+`prisma/migrations/` are committed so `prisma migrate deploy` recreates the
+schema from scratch.

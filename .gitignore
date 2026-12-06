@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# sqlite database (schema/migrations are committed, the data file is not)
+prisma/*.db
+prisma/*.db-journal
+*.db
+*.db-journal
